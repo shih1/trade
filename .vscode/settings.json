@@ -1,0 +1,10 @@
+{
+    "C_Cpp.formatting": "clangFormat",
+
+    // This setting tells the formatter which style to use.
+    // The 'Attach' option is the key to fixing your brace issue.
+    "C_Cpp.clang_format_fallbackStyle": "{ BasedOnStyle: LLVM, BreakBeforeBraces: Attach }",
+    "files.associations": {
+      "algorithm": "cpp"
+    }
+}

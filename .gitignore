@@ -1,0 +1,18 @@
+# Compiled object files
+*.o
+*.obj
+
+# Compiled binary/executable
+trade
+*.out
+*.exe
+
+# Build/Debug folders
+build/
+bin/
+debug/
+release/
+
+# OS-specific files
+.DS_Store
+Thumbs.db
