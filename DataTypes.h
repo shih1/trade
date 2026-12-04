@@ -27,3 +27,28 @@ struct UniverseRanking {
   };
   std::vector<Entry> ranked;
 };
+
+struct Position {
+  std::string symbol;
+  double entryPrice;
+  double currentPrice;
+  std::time_t entryTime;
+  bool tookPartialProfit = false;
+
+  Position(const std::string &sym, double price)
+      : symbol(sym), entryPrice(price), currentPrice(price) {
+    entryTime = std::time(nullptr);
+  }
+
+  double getReturnPct() const {
+    return ((currentPrice - entryPrice) / entryPrice) * 100.0;
+  }
+
+  bool shouldStopLoss() const { return getReturnPct() <= -1.0; }
+
+  bool shouldTakeProfit() const {
+    return !tookPartialProfit && getReturnPct() >= 2.0;
+  }
+
+  bool shouldExit() const { return getReturnPct() >= 3.0; }
+};
